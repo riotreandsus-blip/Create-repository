@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCore Plus | Hospital Portal</title>
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.4); }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        
+        const INITIAL_DOCTORS = [
+            { id: '1', name: 'Dr. Sarah Ahmed', specialty: 'Cardiologist', experience: 12, rating: 4.9, timing: '09:00 AM - 02:00 PM', photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=400', room: 'Room 101' },
+            { id: '2', name: 'Dr. James Wilson', specialty: 'Neurologist', experience: 8, rating: 4.8, timing: '10:00 AM - 04:00 PM', photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400', room: 'Room 105' },
+            { id: '3', name: 'Dr. Elena Rodriguez', specialty: 'Pediatrician', experience: 15, rating: 5.0, timing: '08:00 AM - 01:00 PM', photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400', room: 'Room 202' },
+            { id: '4', name: 'Dr. Amitabh Khanna', specialty: 'Orthopedic', experience: 20, rating: 4.7, timing: '11:00 AM - 05:00 PM', photo: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=400', room: 'Room 301' },
+            { id: '5', name: 'Dr. Priya Das', specialty: 'Dermatologist', experience: 6, rating: 4.6, timing: '02:00 PM - 07:00 PM', photo: 'https://images.unsplash.com/photo-1591604466107-ec97de577afd?auto=format&fit=crop&q=80&w=400', room: 'Clinic A' }
+        ];
+
+        function App() {
+            const [searchQuery, setSearchQuery] = useState('');
+
+            useEffect(() => {
+                if (window.lucide) {
+                    window.lucide.createIcons();
+                }
+            }, [searchQuery]);
+
+            return (
+                <div className="min-h-screen bg-white">
+                    {/* Navigation */}
+                    <nav className="fixed top-0 w-full bg-white/70 backdrop-blur-md border-b border-white/20 z-50">
+                        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                            <div className="flex items-center space-x-2">
+                                <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white shadow-lg">
+                                    <i data-lucide="activity"></i>
+                                </div>
+                                <span className="text-xl font-black text-slate-900">MediCore<span className="text-blue-600">Plus</span></span>
+                            </div>
+                            <button className="bg-slate-900 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-600 transition-all shadow-lg">Login</button>
+                        </div>
+                    </nav>
+
+                    {/* Hero Section */}
+                    <header className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+                        <div className="absolute inset-0 z-0">
+                            <img 
+                                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2000&auto=format&fit=crop" 
+                                className="w-full h-full object-cover" 
+                                alt="Hospital Background"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 to-transparent"></div>
+                        </div>
+
+                        <div className="max-w-7xl mx-auto px-6 relative z-10 w-full">
+                            <div className="max-w-3xl glass p-10 md:p-16 rounded-[3.5rem] shadow-2xl">
+                                <div className="inline-flex items-center bg-blue-600 text-white px-4 py-2 rounded-full text-[10px] font-black uppercase mb-8 shadow-lg">
+                                    <i data-lucide="shield-check" className="w-4 h-4 mr-2"></i> NABH Accredited
+                                </div>
+                                <h1 className="text-5xl md:text-7xl font-black text-slate-900 leading-tight mb-8">
+                                    Care that <br/> 
+                                    <span className="text-blue-600 italic">Respects Your Time.</span>
+                                </h1>
+                                <p className="text-slate-700 text-lg mb-12 max-w-xl font-medium">
+                                    Hospital aane se pehle apne favorite doctor ka schedule check karein. 
+                                </p>
+                                <div className="flex flex-col sm:flex-row gap-4">
+                                    <button className="px-10 py-5 bg-blue-600 text-white rounded-2xl font-black shadow-xl hover:-translate-y-1 transition-all">Book Session</button>
+                                    <button className="px-10 py-5 bg-white/80 text-slate-700 border border-white rounded-2xl font-black shadow-xl">Contact Us</button>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Doctors List */}
+                    <section className="max-w-7xl mx-auto px-6 py-24">
+                        <div className="flex flex-col md:flex-row items-center justify-between mb-16 gap-6">
+                            <div>
+                                <h2 className="text-4xl font-black text-slate-900">Duty Timings</h2>
+                                <p className="text-slate-500 font-bold mt-2">Doctor's availability list.</p>
+                            </div>
+                            <input 
+                                type="text" 
+                                placeholder="Search specialty..." 
+                                className="w-full md:w-80 pl-6 pr-6 py-4 bg-slate-50 border border-slate-100 rounded-2xl outline-none"
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                            {INITIAL_DOCTORS.filter(d => d.specialty.toLowerCase().includes(searchQuery.toLowerCase())).map(doc => (
+                                <div key={doc.id} className="bg-white rounded-[2.5rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-2xl transition-all">
+                                    <div className="h-64 overflow-hidden">
+                                        <img src={doc.photo} className="w-full h-full object-cover hover:scale-105 transition-all duration-700" />
+                                    </div>
+                                    <div className="p-8">
+                                        <p className="text-[10px] font-black text-blue-600 uppercase mb-1">{doc.specialty}</p>
+                                        <h3 className="text-2xl font-black text-slate-900 mb-4">{doc.name}</h3>
+                                        <div className="bg-blue-50 p-4 rounded-2xl mb-6">
+                                            <p className="text-xs font-black text-blue-500 uppercase mb-1">Timing</p>
+                                            <p className="text-slate-900 font-bold text-lg">{doc.timing}</p>
+                                        </div>
+                                        <button className="w-full py-4 bg-slate-50 text-slate-600 rounded-2xl font-bold hover:bg-blue-600 hover:text-white transition-all">View Profile</button>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
